@@ -1,0 +1,31 @@
+---
+import LocalTime from "./LocalTime.tsx";
+const year = new Date().getFullYear();
+const socials = [
+  { href: "mailto:work@yashjain.design", label: "Email" },
+  { href: "https://www.linkedin.com/", label: "LinkedIn" },
+  { href: "https://x.com/", label: "X" },
+  { href: "https://github.com/", label: "GitHub" },
+];
+---
+<footer class="mt-32 border-t border-border">
+  <div class="mx-auto max-w-5xl px-6 py-12">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-sm">Let's build something with craft.</p>
+        <a href="mailto:work@yashjain.design" class="mt-2 inline-block text-2xl tracking-tight hover:text-accent">
+          work@yashjain.design
+        </a>
+      </div>
+      <nav class="flex flex-wrap gap-x-5 gap-y-2">
+        {socials.map((s) => (
+          <a href={s.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">{s.label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="mt-10 flex items-center justify-between border-t border-border pt-6">
+      <span class="label">© {year} Yash Jain · Hoox Studio</span>
+      <LocalTime client:visible />
+    </div>
+  </div>
+</footer>

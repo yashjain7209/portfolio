@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Cover from "../../components/Cover.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${data.title} — Yash Jain`} description={data.summary}>
+  <article class="mx-auto max-w-3xl px-6 pt-20 md:pt-28">
+    <a href="/" class="font-mono text-sm text-muted-foreground transition-colors hover:text-accent">← All work</a>
+
+    <header class="mt-8 border-b border-border pb-10">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="label">{data.client}</span>
+        <span class="label">· {data.year}</span>
+        <span class="label">· {data.role}</span>
+      </div>
+      <h1 class="display mt-4 text-4xl leading-[1.02] md:text-6xl">{data.title}</h1>
+      <p class="mt-4 text-lg text-muted-foreground">{data.summary}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        {data.tags.map((t) => (
+          <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{t}</span>
+        ))}
+        {data.liveUrl && (
+          <a href={data.liveUrl} class="ml-auto inline-flex items-center gap-1 text-sm text-accent hover:underline">
+            Visit live ↗
+          </a>
+        )}
+      </div>
+    </header>
+
+    <div class="mt-10 aspect-[16/9] w-full overflow-hidden rounded-xl border border-border">
+      <Cover cover={data.cover} client={data.client} eager={true} />
+    </div>
+
+    <div class="prose-editorial py-12">
+      <Content />
+    </div>
+
+    <nav class="border-t border-border py-10">
+      <a href="/" class="font-mono text-sm text-muted-foreground transition-colors hover:text-accent">← Back to all work</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  /* Editorial prose system — the visual language everything else inherits from */
+  .prose-editorial { line-height: 1.75; }
+  .prose-editorial > * + * { margin-top: 1.4em; }
+  .prose-editorial h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    margin-top: 2.4em;
+    margin-bottom: 0.2em;
+  }
+  .prose-editorial h3 { font-size: 1.2rem; margin-top: 1.8em; }
+  .prose-editorial p { color: var(--foreground); }
+  .prose-editorial a { color: var(--accent); text-underline-offset: 3px; text-decoration: underline; }
+  .prose-editorial blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  .prose-editorial ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-editorial li { color: var(--muted-foreground); }
+  .prose-editorial code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--muted);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+  }
+</style>

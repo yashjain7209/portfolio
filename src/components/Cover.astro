@@ -1,0 +1,35 @@
+---
+interface Props {
+  cover?: string;
+  client: string;
+  alt?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { cover, client, alt, class: className = "", eager = false } = Astro.props;
+---
+{cover ? (
+  <img
+    src={cover}
+    alt={alt ?? `${client} — cover`}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    class:list={["h-full w-full object-cover", className]}
+  />
+) : (
+  <div
+    class:list={[
+      "relative flex h-full w-full items-end overflow-hidden bg-muted",
+      className,
+    ]}
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-0 opacity-[0.5]"
+      style="background-image: radial-gradient(var(--accent) 0.5px, transparent 0.5px); background-size: 14px 14px;"
+    >
+    </div>
+    <div class="absolute right-4 top-4 h-8 w-8 rounded-full border border-accent/50"></div>
+    <span class="label relative m-4">{client}</span>
+  </div>
+)}

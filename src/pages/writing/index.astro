@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("writing"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(d);
+---
+<BaseLayout title="Writing — Yash Jain" description="Notes on design, building, and process.">
+  <section class="mx-auto max-w-3xl px-6 pt-20 md:pt-28">
+    <p class="label">Writing</p>
+    <h1 class="display mt-4 text-4xl md:text-5xl">Notes on design, building & process</h1>
+  </section>
+  <section class="mx-auto mt-12 max-w-3xl px-6">
+    {posts.map((post) => (
+      <article class="border-t border-border py-7">
+        <span class="label">{fmt(post.data.date)}</span>
+        <h2 class="display mt-1 text-2xl">{post.data.title}</h2>
+        <p class="mt-1 text-muted-foreground">{post.data.description}</p>
+      </article>
+    ))}
+    <div class="border-t border-border"></div>
+  </section>
+</BaseLayout>

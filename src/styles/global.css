@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Drive `dark:` utilities from a `.dark` class on <html> */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens — OKLCH for perceptually-uniform light/dark.
+   Warm, editorial, minimal. Edit these values to retheme the whole site.
+--------------------------------------------------------------------------- */
+:root {
+  --background: oklch(0.985 0.004 90);   /* warm paper white */
+  --foreground: oklch(0.22 0.012 70);    /* warm near-black ink */
+  --muted: oklch(0.955 0.006 88);
+  --muted-foreground: oklch(0.52 0.012 75);
+  --border: oklch(0.9 0.006 85);
+  --card: oklch(0.995 0.003 90);
+  --card-foreground: var(--foreground);
+  --accent: oklch(0.62 0.13 47);         /* copper */
+  --accent-foreground: oklch(0.985 0.004 90);
+  --ring: oklch(0.62 0.13 47);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: oklch(0.18 0.008 70);    /* warm charcoal */
+  --foreground: oklch(0.92 0.006 88);
+  --muted: oklch(0.24 0.008 70);
+  --muted-foreground: oklch(0.68 0.01 80);
+  --border: oklch(0.3 0.008 70);
+  --card: oklch(0.21 0.008 70);
+  --card-foreground: var(--foreground);
+  --accent: oklch(0.7 0.13 50);          /* brighter copper for dark */
+  --accent-foreground: oklch(0.18 0.008 70);
+  --ring: oklch(0.7 0.13 50);
+}
+
+/* Map tokens -> Tailwind utility classes (bg-background, text-foreground, etc.) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  /* Mono label / eyebrow convention used throughout the site */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  /* Display headings — Instrument Serif. Serifs want a touch more air than the
+     sans tracking, so this resets letter-spacing and tightens leading. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.02;
+  }
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

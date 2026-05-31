@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Cover from "./Cover.astro";
+interface Props { project: CollectionEntry<"projects">; }
+const { project } = Astro.props;
+const { data, id } = project;
+---
+<a href={`/work/${id}`} class="group block border-t border-border py-8 transition-colors hover:bg-muted/40 md:py-10">
+  <div class="mx-auto flex max-w-5xl flex-col gap-6 px-6 md:flex-row md:items-center md:gap-10">
+    <div class="md:flex-1">
+      <div class="flex items-center gap-3">
+        <span class="label">{data.client}</span>
+        <span class="label">· {data.year}</span>
+      </div>
+      <h3 class="display mt-2 text-3xl md:text-4xl">{data.title}</h3>
+      <p class="mt-2 max-w-xl text-muted-foreground">{data.summary}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        {data.tags.map((t) => (
+          <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{t}</span>
+        ))}
+      </div>
+      <span class="mt-5 inline-block font-mono text-sm text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-accent">
+        View project →
+      </span>
+    </div>
+    <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-border md:w-72 lg:w-80">
+      <div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
+        <Cover cover={data.cover} client={data.client} />
+      </div>
+    </div>
+  </div>
+</a>
